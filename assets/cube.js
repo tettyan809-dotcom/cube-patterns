@@ -266,5 +266,5 @@
     return st;
   }
 
-  window.Cube = { FACES, SOLVED, COLORS, parse, apply, applyMoves, invert, metrics, drawCube, drawNet, drawMoves, makeDraggable, el };
+  window.Cube = { SLOTS, FACES, SOLVED, COLORS, parse, apply, applyMoves, invert, metrics, drawCube, drawNet, drawMoves, makeDraggable, el };
 })();

@@ -18,7 +18,7 @@
   <h1>立方模様総覧</h1>
   <p class="sub">Compendium of Patterns on the 3×3×3 Cube</p>
   <div class="rule"><span>◆</span></div>
-  <p class="lede">十七型の模様について、外観、部品の移動、群論上の性質、最短経路、および簡易経路を記す。<br>数値はすべて計算により検証した。</p>
+  <p class="lede">十七型の模様について、外観、部品の移動、群論上の性質、最短経路、および簡易経路を記す。<br>あわせて、行列と連立方程式に比すべき数学的構造を段階的に論ずる。<br>数値はすべて計算により検証した。</p>
 </header>
 
 <nav class="toc" aria-label="目次">
@@ -26,6 +26,7 @@
     <li><a href="#jo">序</a></li>
     <li><a href="#kihou">記法</a></li>
     <li><a href="#riron">理論</a></li>
+    <li><a href="#suuri">数理</a></li>
     <li><a href="#houhou">方法</a></li>
     <li><a href="#souran">総覧</a></li>
     <li><a href="#patterns">各型</a></li>
@@ -88,8 +89,153 @@
   </div>
 </section>
 
+<section id="suuri" class="chapter">
+  <h2><span class="ch">第四章</span>数理 ― 概念の階梯</h2>
+  <div class="prose">
+    <p>立方体の操作は、行列と連立方程式の関係と同型の構造を持つ。行列が「一次変換」という抽象を数の表として具体化し、連立方程式がその変換の逆像を問うように、立方体の手順は「置換」という抽象を手の動きとして具体化し、模様はその置換の像として現れる。</p>
+    <p>本章は、この対応を十一の段に分けて登る。各段は〈立方体における姿〉〈数学の概念〉〈既知の概念との類比〉の三つ組で記し、末尾に問を置く。下段の概念は上段の前提となる。答は問の下に畳んで収める。</p>
+  </div>
+
+  <div class="ladder-map" aria-hidden="true">
+    <span>写像</span><i>→</i><span>置換</span><i>→</i><span>行列</span><i>→</i><span>単項行列</span><i>→</i><span>不変量</span><i>→</i><span>共役</span><i>→</i><span>交換子</span><i>→</i><span>中心</span><i>→</i><span>剰余類</span><i>→</i><span>作用</span><i>→</i><span>距離</span>
+  </div>
+
+  <table class="corr">
+    <thead><tr><th>立方体</th><th>群論</th><th>線形代数における対応物</th></tr></thead>
+    <tbody>
+      <tr><td>一つの手順</td><td>群の元（置換）</td><td>正則行列</td></tr>
+      <tr><td>手順の連結 A B</td><td>積</td><td>行列の積 M<sub>B</sub> M<sub>A</sub>（右から作用）</td></tr>
+      <tr><td>逆手順</td><td>逆元</td><td>逆行列（置換行列では転置）</td></tr>
+      <tr><td>完成状態</td><td>単位元</td><td>単位行列 I</td></tr>
+      <tr><td>周期</td><td>元の位数</td><td>M<sup>k</sup> = I となる最小の k</td></tr>
+      <tr><td>巡回構造</td><td>共役類</td><td>固有値の組（特性多項式）</td></tr>
+      <tr><td>持ち替えて行う手順 X A X⁻¹</td><td>共役</td><td>相似変換 P A P⁻¹</td></tr>
+      <tr><td>A B A⁻¹ B⁻¹</td><td>交換子</td><td>リー括弧 AB − BA</td></tr>
+      <tr><td>置換の偶奇</td><td>符号準同型</td><td>行列式</td></tr>
+      <tr><td>向きの総和条件</td><td>準同型の核</td><td>有限体上の一次方程式</td></tr>
+      <tr><td>超反転</td><td>中心元</td><td>スカラー行列 −I</td></tr>
+      <tr><td>二段階法</td><td>部分群と剰余類</td><td>消去法による部分問題への帰着</td></tr>
+      <tr><td>模様の対称</td><td>固定部分群</td><td>不変部分空間・固有ベクトル</td></tr>
+      <tr><td>最短手数</td><td>語距離</td><td>ノルム</td></tr>
+    </tbody>
+  </table>
+
+  <ol class="ladder">
+    <li id="m1">
+      <h3><span>第一段</span>写像と合成</h3>
+      <dl class="triad"><dt>立方体</dt><dd>一回の回転は、54 片の位置の集合からそれ自身への全単射である。手順を続けて施すことは、写像を合成することに等しい。</dd>
+      <dt>概念</dt><dd>全単射の合成は全単射であり、合成は結合的である。単位（何もしない）と逆（逆手順）が存在する。この四性質を満たす集合を<b>群</b>という。</dd>
+      <dt>類比</dt><dd>一次変換の合成が行列の積であり、一般には AB ≠ BA であるのと同様に、R U と U R は異なる局面を与える。手順 R U を繰り返すと、105 回で初めて完成状態に戻る。</dd></dl>
+      <details><summary>問一　R U と U R が異なることを、立体を回さずに論ぜよ。</summary><p>R U の後では UFR の位置にある片が、U R の後とは異なる。R は UFR 位置を含む右層を動かし、U はその位置を含む上層を動かすため、二つの操作の作用域が交わる。作用域が交わらない操作（例：R と L）は可換である。可換性は作用域の重なりにより決まる。</p></details>
+    </li>
+
+    <li id="m2">
+      <h3><span>第二段</span>置換と置換行列</h3>
+      <dl class="triad"><dt>立方体</dt><dd>隅片 8 個の配置は 8 文字の置換、辺片 12 個の配置は 12 文字の置換として記される。各型の諸元に掲げた「3-巡回×2」等は、この置換の巡回分解である。</dd>
+      <dt>概念</dt><dd>置換 π に対し、第 π(i) 行・第 i 列のみが 1 で他が 0 の行列 P<sub>π</sub> を置換行列という。P<sub>π</sub> P<sub>σ</sub> = P<sub>πσ</sub> が成り立ち、置換の群は行列の群に忠実に写る。</dd>
+      <dt>類比</dt><dd>置換行列の跡は不動点の数、行列式は置換の符号（偶 +1・奇 −1）、逆行列は転置に等しい。k-巡回は固有値として 1 の k 乗根すべてを与え、特性多項式は各巡回の (λ<sup>k</sup> − 1) の積となる。巡回構造を知ることは、固有値を知ることに等しい。</dd></dl>
+      <details><summary>問二　周期 3 の模様の置換行列 P について、P² は何を表すか。</summary><p>P³ = I より P² = P⁻¹ である。すなわち手順を二度施すことは逆手順に等しい。六点・入子立方などの周期 3 の型において、二度の施行が「逆向きの模様」を与える理由はこれである。</p></details>
+    </li>
+
+    <li id="m3">
+      <h3><span>第三段</span>向きを含む表現 ― 単項行列</h3>
+      <dl class="triad"><dt>立方体</dt><dd>片は位置だけでなく向きを持つ。隅は三通り、辺は二通り。置換行列だけでは捻りや反転が見えない。</dd>
+      <dt>概念</dt><dd>置換行列の 1 の位置に、向きを表す 1 の冪根を置く。隅には ω = e<sup>2πi/3</sup> の冪 ω<sup>o</sup>、辺には (−1)<sup>o</sup> を置く。各行・各列に非零成分が一つだけの行列を<b>単項行列</b>という。隅の状態は 8 次、辺の状態は 12 次の単項行列であり、手順の連結は行列の積として正しく計算される。この群は輪積 C<sub>3</sub> ≀ S<sub>8</sub>、C<sub>2</sub> ≀ S<sub>12</sub> の部分群である。</dd>
+      <dt>類比</dt><dd>k-巡回の区画では M<sup>k</sup> = ζ I（ζ は巡回上の成分の積）となる。ζ ≠ 1、すなわち正味の捻りがあれば、恒等に戻るにはさらに 3 倍（辺なら 2 倍）を要する。理論章の周期公式「巡回長 × 3 または 2」はここに由来する。固有値は λ<sup>k</sup> = ζ の根である。</dd></dl>
+      <details><summary>問三　積木（周期 6）の周期を、隅の単項行列から求めよ。</summary><p>積木の隅は四つの互換から成り、各互換の成分の積は ω または ω²（正味の捻り非零）である。よって各区画で M² = ω<sup>t</sup> I、M⁶ = I。辺は 6-巡回二つで正味の反転は 0、M⁶ = I。全体の周期は lcm(6, 6) = 6。</p></details>
+    </li>
+
+    <li id="m4">
+      <h3><span>第四段</span>不変量と連立方程式</h3>
+      <dl class="triad"><dt>立方体</dt><dd>正規の操作では、隅の捻りの総和は常に 3 の倍数、辺の反転の総和は常に偶数、隅と辺の置換の偶奇は常に一致する（理論章）。</dd>
+      <dt>概念</dt><dd>捻り (o<sub>1</sub>, …, o<sub>8</sub>) を 3 元体 𝔽<sub>3</sub> 上のベクトルと見れば、条件は一次方程式 o<sub>1</sub> + … + o<sub>8</sub> = 0 である。係数行列の階数は 1、解空間の次元は 8 − 1 = 7、解の個数は 3<sup>7</sup>。辺も同様に 𝔽<sub>2</sub> 上で次元 11、個数 2<sup>11</sup>。偶奇の一致は、符号を与える準同型の核として指数 2 の制約を課す。</dd>
+      <dt>類比</dt><dd>群の位数 8!·3<sup>7</sup>·12!·2<sup>11</sup>/2 は、連立方程式の解の個数を「未知数 − 階数」（階数・退化次数の定理）で数える操作そのものである。行列式で言えば、隅行列の det は sgn(π)·ω<sup>Σo</sup> であり、総和条件のもとで実数 ±1 に退化し、辺行列の det と一致する。</dd></dl>
+      <details><summary>問四　隅の捻りだけを自由に組めるとしたら、何通りの捻り配置が正規か。</summary><p>3<sup>8</sup> = 6561 通りのうち、総和が 3 の倍数となるのは 3<sup>7</sup> = 2187 通り、すなわち三分の一である。一次方程式一本が解空間の次元を一つ下げる。</p></details>
+    </li>
+
+    <li id="m5">
+      <h3><span>第五段</span>共役と相似</h3>
+      <dl class="triad"><dt>立方体</dt><dd>準備手順 X を施し、主手順 A を施し、X を戻す。X A X⁻¹ の形は、A と同じ効果を別の場所に移す。立体を持ち替えて同じ手順を行うことも、全体回転による共役である。</dd>
+      <dt>概念</dt><dd>X A X⁻¹ を A の<b>共役</b>という。共役な元は同じ巡回構造を持ち、対称群 S<sub>n</sub> では巡回構造が共役類を完全に定める。</dd>
+      <dt>類比</dt><dd>線形代数の相似変換 P A P⁻¹ に当たる。相似な行列が同じ固有値・同じ特性多項式を持つように、共役な手順は同じ巡回構造と同じ周期を持つ。基底を取り替えても変換そのものは変わらない、という思想が「持ち替えても手順の本質は変わらない」に対応する。本稿の例：鋼線の最適解 U · (L2 B′ L2 D2 U2 R2 F′ R2) · U′、クリスマン十字の STM 最短解 U · (B2 M2 E2 F2 E2 M2) · U′。</dd></dl>
+      <details><summary>問五　鋼線の最適解の内側 X = L2 B′ L2 D2 U2 R2 F′ R2 の周期はいくつか。</summary><p>鋼線 = U X U′ であり、共役は周期を保つから、X の周期は鋼線と同じ 2 である。相似な行列の冪が P A<sup>k</sup> P⁻¹ となることと同じ理由による。</p></details>
+    </li>
+
+    <li id="m6">
+      <h3><span>第六段</span>交換子とリー括弧</h3>
+      <dl class="triad"><dt>立方体</dt><dd>A B A⁻¹ B⁻¹ は、A と B が重なる部分だけを動かし、他を元に戻す。解法で用いる 3-巡回の手順の多くはこの形をとる。</dd>
+      <dt>概念</dt><dd>[A, B] = A B A⁻¹ B⁻¹ を<b>交換子</b>という。A と B が可換であることと [A, B] が単位元であることは同値である。交換子は非可換性の量を測る。</dd>
+      <dt>類比</dt><dd>行列のリー括弧 [A, B] = AB − BA に当たる。和の世界での「差」が、積の世界では「A B A⁻¹ B⁻¹」となる。本稿の例：六点 = [M, E′]、四点 = [M2, E]。中央層二枚の非可換性が、そのまま模様として現れる。</dd></dl>
+      <details><summary>問六　[A, B] の逆元を交換子の形で書け。</summary><p>(A B A⁻¹ B⁻¹)⁻¹ = B A B⁻¹ A⁻¹ = [B, A]。よって六点の逆手順は [E′, M] = E′ M E M′ である。</p></details>
+    </li>
+
+    <li id="m7">
+      <h3><span>第七段</span>中心とスカラー行列</h3>
+      <dl class="triad"><dt>立方体</dt><dd>超反転は、いかなる手順とも可換である。</dd>
+      <dt>概念</dt><dd>すべての元と可換な元の集合を<b>中心</b>という。立方体群の中心は {単位元, 超反転} の二元である。</dd>
+      <dt>類比</dt><dd>一般線形群の中心はスカラー行列 c I から成る。超反転の単項行列表示は、隅が I<sub>8</sub>、辺が −I<sub>12</sub> であり、文字どおりスカラー行列である。−I が任意の行列と可換であることが、超反転の可換性の正体である。</dd></dl>
+      <details><summary>問七　超反転を施してから R を施すことと、R を施してから超反転を施すことが等しいのはなぜか。</summary><p>R の辺行列を M とすれば、(−I)M = M(−I) = −M。隅は I との積で変わらない。行列の積として一致するから、局面として一致する。</p></details>
+    </li>
+
+    <li id="m8">
+      <h3><span>第八段</span>部分群・剰余類・二段階法</h3>
+      <dl class="triad"><dt>立方体</dt><dd>本稿が上界を求めた二段階法は、まず局面を部分群 H = ⟨U, D, R2, L2, F2, B2⟩ に入れ、次に H の内部だけで解く。</dd>
+      <dt>概念</dt><dd>部分群 H による剰余類 gH は群を等しい大きさに分割する（ラグランジュの定理）。|H| = 8!·8!·4!/2 = 19,508,428,800、指数 [G : H] = 3<sup>7</sup>·2<sup>11</sup>·495 = 2,217,093,120。第一段階は剰余類の決定、第二段階は剰余類内の探索である。</dd>
+      <dt>類比</dt><dd>ガウスの消去法が、まず方程式を三角形に整えて問題を縮め、次に後退代入で解くことに対応する。巨大な問題を「部分空間への射影」と「部分空間内の解法」の二段に割る思考は、数学の諸分野に共通する。</dd></dl>
+      <details><summary>問八　H の元では、なぜ辺の反転と隅の捻りが常に 0 か。</summary><p>U・D の四分回転と、R・L・F・B の半回転はいずれも、本稿の向きの定義（U/D の色を基準）における向きを変えない。生成元がすべて向きを保つから、それらの積も向きを保つ。指数の因数 3<sup>7</sup>·2<sup>11</sup> は、この向きの自由度に当たる。</p></details>
+    </li>
+
+    <li id="m9">
+      <h3><span>第九段</span>群作用・軌道・固定部分群</h3>
+      <dl class="triad"><dt>立方体</dt><dd>立体全体の回転（24 通り）は模様を別の模様へ写す。色の付け替えを許して模様を保つ回転の集まりが、その模様の対称性である。</dd>
+      <dt>概念</dt><dd>群 G が集合に<b>作用</b>するとき、点を保つ元の集合を固定部分群 Stab、写る先の集合を軌道という。<b>軌道・固定部分群定理</b> |軌道| · |Stab| = |G| が成り立つ。下表は回転群 O（位数 24）について計算した値である。</dd>
+      <dt>類比</dt><dd>行列の固有ベクトルが「変換で方向を保つ」ものであるように、固定部分群は「作用で形を保つ」ものである。対称性の高い模様ほど、持ち替えによって生じる見かけの種類（軌道）は少ない。</dd></dl>
+      <div class="table-wrap"><table id="sym-table"><thead><tr><th>型</th><th class="r">|Stab|</th><th class="r">|軌道| = 24 / |Stab|</th><th>固定する回転</th></tr></thead><tbody></tbody></table></div>
+      <details><summary>問九　六面を相異なる 6 色で塗る方法は、回転を同一視すると何通りか。</summary><p>6! = 720 通りの塗り方に回転群（位数 24）が作用する。単位元以外の回転はどの塗り方も保たないから、すべての軌道の大きさは 24 であり、720 / 24 = 30 通り。一般にはバーンサイドの補題「軌道の数 = 各元の不動点数の平均」により数える。</p></details>
+    </li>
+
+    <li id="m10">
+      <h3><span>第十段</span>ケイリーグラフと距離</h3>
+      <dl class="triad"><dt>立方体</dt><dd>局面を頂点、一手を辺とする巨大なグラフを考える。最短手数とは、完成状態からその頂点までの最短路の長さである。</dd>
+      <dt>概念</dt><dd>生成元に関する群の<b>ケイリーグラフ</b>と、その上の<b>語距離</b>。グラフの直径（最も遠い二点の距離）が「神の数」であり、HTM で 20。本稿の双方向全探索は、完成状態と目標局面のそれぞれを中心とする半径 6 の球（8,240,087 局面）が交わるかを調べたものである。</dd>
+      <dt>類比</dt><dd>ベクトルの長さを測るノルムに当たる。三角不等式 d(e, AB) ≤ d(e, A) + d(e, B) も成り立つ。距離が群の元に定まることで、代数の対象が幾何の対象となる。</dd></dl>
+      <details><summary>問十　模様 A と B の最短手数がそれぞれ a、b のとき、合成 AB の最短手数について何が言えるか。</summary><p>三角不等式より a + b 以下である。例えば四点（最短 8）は「六点・持ち替え・六点」とも書けるが、六点二回の 16 手より大幅に短い。上界は与えられるが、相殺により実際はさらに短くなりうる。</p></details>
+    </li>
+
+    <li id="m11">
+      <h3><span>第十一段</span>表現 ― 群を行列で見る</h3>
+      <dl class="triad"><dt>立方体</dt><dd>第二・第三段で、手順を行列に写した。これは群を行列の群として「表現」する操作である。</dd>
+      <dt>概念</dt><dd>群から一般線形群への準同型を<b>表現</b>、その跡の関数を<b>指標</b>という。置換表現の指標は不動点の数である。表現論は、抽象的な群を線形代数の道具で解析する理論であり、指標から群の構造の多くが読み取られる。</dd>
+      <dt>類比</dt><dd>本章冒頭の「行列と連立方程式」の関係の、最も一般的な形である。具体的な数の表（行列）と抽象的な構造（群）とを往復することにより、それぞれ単独では見えない性質が現れる。</dd></dl>
+      <details><summary>問十一　六点の隅行列の跡を求めよ。</summary><p>位置を保つ隅は UFR（捻り +1）と DBL（捻り +2）の二つで、成分は ω と ω²。他は対角に乗らない。跡は ω + ω² = −1。下の実験室で確かめられる。</p></details>
+    </li>
+  </ol>
+
+  <div class="lab" id="lab">
+    <h3>実験室 一　単項行列</h3>
+    <p class="lab-note">型を選ぶと、隅（8 次）と辺（12 次）の単項行列を描き、行列式・跡・特性多項式・周期を計算する。周期は行列の冪を直接計算して求め、巡回構造からの公式と照合する。行・列の順は位置名の順。</p>
+    <div class="lab-controls"><select id="lab-select" aria-label="型の選択"></select></div>
+    <div class="lab-mats">
+      <figure><svg id="lab-c" class="mat"></svg><figcaption>隅　8 × 8（成分 1・ω・ω²）</figcaption></figure>
+      <figure><svg id="lab-e" class="mat"></svg><figcaption>辺　12 × 12（成分 ±1）</figcaption></figure>
+    </div>
+    <dl id="lab-out" class="specs"></dl>
+  </div>
+
+  <div class="lab" id="lab2">
+    <h3>実験室 二　交換子と共役</h3>
+    <p class="lab-note">二つの手順 A、B を入力すると、可換性、交換子 [A, B] = A B A⁻¹ B⁻¹、共役 A B A⁻¹ の巡回構造と周期を計算する。記号は第二章の記法に従う。</p>
+    <div class="lab-controls">
+      <label>A <input id="lab-a" value="M" spellcheck="false"></label>
+      <label>B <input id="lab-b" value="E'" spellcheck="false"></label>
+      <button type="button" id="lab-run">計算</button>
+    </div>
+    <dl id="lab2-out" class="specs"></dl>
+  </div>
+</section>
+
 <section id="houhou" class="chapter">
-  <h2><span class="ch">第四章</span>方法</h2>
+  <h2><span class="ch">第五章</span>方法</h2>
   <div class="prose">
     <p>各型の数値は、付属の計算資料（<code>tools/</code>）によって次の手順で求めた。</p>
     <dl class="defs">
@@ -104,7 +250,7 @@
 </section>
 
 <section id="souran" class="chapter">
-  <h2><span class="ch">第五章</span>総覧</h2>
+  <h2><span class="ch">第六章</span>総覧</h2>
   <div class="table-wrap">
   <table id="summary">
     <thead><tr><th></th><th>型</th><th class="r">古典</th><th class="r">最良</th><th>最短性（HTM）</th><th class="r">STM</th><th class="r">周期</th></tr></thead>
@@ -114,12 +260,12 @@
 </section>
 
 <section class="chapter" id="patterns-chapter">
-  <h2><span class="ch">第六章</span>各型</h2>
+  <h2><span class="ch">第七章</span>各型</h2>
   <div id="patterns"></div>
 </section>
 
 <section id="fuki" class="chapter">
-  <h2><span class="ch">第七章</span>付記</h2>
+  <h2><span class="ch">第八章</span>付記</h2>
   <div class="prose">
     <p id="selfcheck" class="selfcheck"></p>
     <p>模様の名称は慣用の英名に対し、意に即した漢語を充てた。古典手順は広く流布するものを採り、本稿の計算により結果を確認したうえで掲げる。</p>
@@ -139,6 +285,8 @@
 <script src="assets/cube.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/text.js"></script>
+<script src="assets/math.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/mathpage.js"></script>
 </body>
 </html>
