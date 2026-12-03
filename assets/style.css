@@ -220,3 +220,14 @@ svg.mat { width: 100%; height: auto; max-height: 360px; }
 .mat-val.w2 { fill: #d7c6f2; }
 .mat-val.neg { fill: #f0b3a6; }
 @media (max-width: 760px) { .lab-mats { grid-template-columns: 1fr; } .triad { grid-template-columns: 1fr; gap: 2px; } .triad dd { margin-bottom: 10px; } }
+.part-num { color: var(--gold); letter-spacing: .6em; font-size: .8rem; margin: 0 0 20px; }
+.part-num.first { margin-top: -14px; }
+.part-head { margin: 80px 0 10px; padding: 40px 0 10px; border-top: 3px double var(--gold); max-width: 46em; }
+.part-head h3 { font-size: 1.7rem; letter-spacing: .5em; margin: 0 0 18px; font-weight: 800; }
+.part-head p:not(.part-num) { color: var(--ink2); text-align: justify; }
+.ladder-map.second { margin-top: -24px; }
+.ladder-map.second span { border-color: #5a4a2c; color: var(--gold2); }
+.eq { display: block; text-align: center; margin: 12px 0; font-size: 1.05rem; color: var(--ink); letter-spacing: .04em; }
+.lab-controls input.num { min-width: 0; width: 6em; }
+.lab-rot { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .lab-rot { grid-template-columns: 1fr; } .lab-rot svg { max-width: 220px; margin: 0 auto; display: block; } }
