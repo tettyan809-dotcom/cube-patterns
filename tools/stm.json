@@ -1,0 +1,59 @@
+{
+ "checkerboard": {
+  "stm": 3,
+  "seq": "M2 E2 S2"
+ },
+ "six-spots": {
+  "stm": 4,
+  "seq": "M E' M' E"
+ },
+ "four-spots": {
+  "stm": 4,
+  "seq": "M2 E M2 E'"
+ },
+ "superflip": {
+  "stm_lb": 9
+ },
+ "cube-in-cube": {
+  "stm_lb": 9
+ },
+ "cube3": {
+  "stm_lb": 9
+ },
+ "plummer": {
+  "stm_lb": 9
+ },
+ "christman": {
+  "stm": 8,
+  "seq": "U B2 M2 E2 F2 E2 M2 U'"
+ },
+ "wire": {
+  "stm_lb": 9
+ },
+ "tetris": {
+  "stm": 8,
+  "seq": "M' R2 E' U2 R2 M U2 E"
+ },
+ "anaconda": {
+  "stm_lb": 9
+ },
+ "python": {
+  "stm_lb": 9
+ },
+ "peaks": {
+  "stm_lb": 9
+ },
+ "twister": {
+  "stm_lb": 9
+ },
+ "six-t": {
+  "stm": 8,
+  "seq": "R2 U2 M F2 D2 M F2 R2"
+ },
+ "chicken": {
+  "stm_lb": 9
+ },
+ "stripes": {
+  "stm_lb": 9
+ }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>立方模様総覧</title>
+<meta name="description" content="三×三×三立方体の模様十七型について、構造・立体的考察・最短経路・簡易経路を記す。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="frame">
+
+<header class="masthead">
+  <p class="kicker">三 × 三 × 三 立方体</p>
+  <h1>立方模様総覧</h1>
+  <p class="sub">Compendium of Patterns on the 3×3×3 Cube</p>
+  <div class="rule"><span>◆</span></div>
+  <p class="lede">十七型の模様について、外観、部品の移動、群論上の性質、最短経路、および簡易経路を記す。<br>数値はすべて計算により検証した。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <ol class="toc-main">
+    <li><a href="#jo">序</a></li>
+    <li><a href="#kihou">記法</a></li>
+    <li><a href="#riron">理論</a></li>
+    <li><a href="#houhou">方法</a></li>
+    <li><a href="#souran">総覧</a></li>
+    <li><a href="#patterns">各型</a></li>
+    <li><a href="#fuki">付記</a></li>
+  </ol>
+  <ol class="toc-patterns" id="toc-patterns"></ol>
+</nav>
+
+<main>
+
+<section id="jo" class="chapter">
+  <h2><span class="ch">第一章</span>序</h2>
+  <div class="prose">
+    <p>立方体の模様とは、完成状態から有限の回転操作によって到達される局面のうち、色の配置が幾何学的な秩序を示すものをいう。模様は鑑賞の対象であると同時に、置換・向き・対称性という立方体の内部構造を可視化する標本である。</p>
+    <p>本稿は各型について五つの観点を立てる。第一に外観、第二に部品の移動と巡回構造、第三に対称性と群論上の位置、第四に最短経路とその証明の範囲、第五に人の手で再現しやすい簡易経路である。図は頁内の模型により逐次計算して描かれ、立体図および部品移動図は牽引により任意の方向から観察できる。</p>
+  </div>
+</section>
+
+<section id="kihou" class="chapter">
+  <h2><span class="ch">第二章</span>記法</h2>
+  <div class="prose">
+    <p>Singmaster 記法に従う。記号単独は当該層の時計回り四分回転、<code>′</code>（または <code>'</code>）は反時計回り、<code>2</code> は半回転を表す。時計回りとは、当該面を正面から見たときの向きである。下図は完成状態から各操作を一度施した結果を示す（D・L・B は背面下方から描く）。</p>
+  </div>
+  <div id="notation-grid" class="notation"></div>
+  <div class="prose">
+    <h4>色の配当</h4>
+    <p class="swatches"><span><i style="background:#f3efe6"></i>U 白</span><span><i style="background:#e9b92b"></i>D 黄</span><span><i style="background:#1d7f49"></i>F 緑</span><span><i style="background:#22489b"></i>B 青</span><span><i style="background:#b0281f"></i>R 赤</span><span><i style="background:#d9661c"></i>L 橙</span></p>
+    <h4>部品の名称</h4>
+    <p>隅片は接する三面の記号を連ねて <code>UFR</code> のように、辺片は二面の記号で <code>UF</code> のように呼ぶ。ここでの名称は位置を指す。中心片は各面に一個あり、面回転によっては動かない。</p>
+    <h4>計量</h4>
+    <dl class="defs">
+      <dt>HTM</dt><dd>面回転計量（half-turn metric）。面の四分回転・半回転をいずれも一手と数える。本稿の既定の計量。</dd>
+      <dt>QTM</dt><dd>四分回転計量（quarter-turn metric）。半回転を二手と数える。</dd>
+      <dt>STM</dt><dd>スライス回転計量（slice-turn metric）。面回転に加え、中層回転 M・E・S をも一手と数える。全体回転 x・y・z は数えず、終局の向きを問わない。</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="riron" class="chapter">
+  <h2><span class="ch">第三章</span>理論</h2>
+  <div class="prose">
+    <h4>一　部品と自由度</h4>
+    <p>立方体は隅片8、辺片12、中心片6から成る。中心片は互いの相対位置を変えないため、これを座標の基準とすれば、局面は隅片の置換と向き、辺片の置換と向きの四つ組で記述される。隅片の向きは三値（0, 1, 2）、辺片の向きは二値（0, 1）をとる。本稿は向きの定義を Kociemba の cubie 表現に揃える。</p>
+    <h4>二　不変量</h4>
+    <p>正規の操作のみによって到達できる局面は、次の三条件を同時に満たすものに限られる。</p>
+    <ol class="conds">
+      <li>隅片の向きの総和は 3 の倍数である。</li>
+      <li>辺片の向きの総和は 2 の倍数である。</li>
+      <li>隅片の置換と辺片の置換は偶奇を同じくする。</li>
+    </ol>
+    <p>四分回転一回は隅の4-巡回と辺の4-巡回を同時に生じ、いずれも奇置換であるから、第三条件は保たれる。各型の諸元に掲げる「置換の偶奇」は、この条件の具体的な現れである。</p>
+    <h4>三　群の位数</h4>
+    <p>以上より、到達可能な局面の総数は</p>
+    <p class="formula">8! · 3<sup>7</sup> · 12! · 2<sup>11</sup> / 2 = 43,252,003,274,489,856,000</p>
+    <p>である。3<sup>7</sup> と 2<sup>11</sup> は向きの総和条件、末尾の 1/2 は偶奇条件による。</p>
+    <h4>四　周期</h4>
+    <p>手順 X を繰り返し施すとき、初めて恒等に戻る回数を X の周期という。周期は、隅・辺それぞれの巡回について「巡回長 ×（正味の捻りがあれば 3、正味の反転があれば 2）」を求め、その最小公倍数として得られる。周期 2 の手順は自身が逆手順を兼ね、周期 3 の手順は二度施すことが逆手順となる。</p>
+    <h4>五　神の数</h4>
+    <p>任意の局面を解くのに要する最短手数の最大値は、HTM において 20 である（Rokicki, Kociemba, Davidson, Dethridge, 2010）。QTM においては 26 である（Rokicki, Davidson, 2014）。第四型「超反転」は HTM で 20 手を要する局面の最初の例として知られる。</p>
+  </div>
+</section>
+
+<section id="houhou" class="chapter">
+  <h2><span class="ch">第四章</span>方法</h2>
+  <div class="prose">
+    <p>各型の数値は、付属の計算資料（<code>tools/</code>）によって次の手順で求めた。</p>
+    <dl class="defs">
+      <dt>模型</dt><dd>54 片の位置と法線を三次元座標で保持し、層に属する片を回転行列により移す。頁内の描画も同一の定義による。古典手順を施した結果を各型の基準局面とした。</dd>
+      <dt>巡回構造</dt><dd>各片に固有の標識を与えて手順を施し、行き先と向きの変化から巡回・捻り・反転を読み取った。</dd>
+      <dt>HTM 最短の判定</dt><dd>完成状態から 6 手以内に到達する全局面（8,240,087 局面）を表とし、対象局面から 6 手以内の全探索と照合する双方向全探索を行った。これにより 12 手以下の解はすべて検出される。解が見出されれば、それが最短である。見出されなければ、最短は 13 手以上と確定する。</dd>
+      <dt>上界</dt><dd>Kociemba の二段階法により、許容手数を一手ずつ下げて解を求め、古典手順と比較して短い方を既知の最良とした。二段階法は最短性を保証しない。</dd>
+      <dt>STM 最短の判定</dt><dd>面・中層の 27 操作について、全体回転を同一視した局面の表を両側から 4 手ずつ構築し照合した。8 手以下の解はすべて検出される。</dd>
+    </dl>
+    <p>得られた手順はすべて模型上で再施行し、基準局面に一致することを確かめた。</p>
+  </div>
+</section>
+
+<section id="souran" class="chapter">
+  <h2><span class="ch">第五章</span>総覧</h2>
+  <div class="table-wrap">
+  <table id="summary">
+    <thead><tr><th></th><th>型</th><th class="r">古典</th><th class="r">最良</th><th>最短性（HTM）</th><th class="r">STM</th><th class="r">周期</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</section>
+
+<section class="chapter" id="patterns-chapter">
+  <h2><span class="ch">第六章</span>各型</h2>
+  <div id="patterns"></div>
+</section>
+
+<section id="fuki" class="chapter">
+  <h2><span class="ch">第七章</span>付記</h2>
+  <div class="prose">
+    <p id="selfcheck" class="selfcheck"></p>
+    <p>模様の名称は慣用の英名に対し、意に即した漢語を充てた。古典手順は広く流布するものを採り、本稿の計算により結果を確認したうえで掲げる。</p>
+    <p>部品移動図において、弧は「その位置にあった片が移る先」を示す。円で囲んだ点はその場での捻り（隅）または反転（辺）を表す。捻りの値は 0 を基準とする Kociemba の定義による。</p>
+    <p>計算資料は <code>tools/</code> に収める。<code>cube.py</code>（模型）、<code>analyze.py</code>（巡回構造・二段階法）、<code>mitm.c</code>（HTM 双方向全探索）、<code>stm.py</code>（STM 双方向探索）。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="rule"><span>◆</span></div>
+  <p>立方模様総覧</p>
+</footer>
+</div>
+
+<script src="assets/cube.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/text.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
